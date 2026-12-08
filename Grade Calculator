@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <string.h>
+
+struct NameAndgrade {
+    int MaxPoints;
+    int EarnedPoints;
+    char AssignmentName;
+};
+
+
+char ProgramFinished = 'n';
+
+double CalculateGrade(int G1, int G2) {//Takes in 2 percents
+    double ApproxGrade = (G1+G2)/2;
+    return ApproxGrade;
+}
+
+char CalculateLetterGrade(double Grade) {
+    if (Grade > 90) {
+        return 'A';
+    } else if (Grade > 80) {
+        return 'B'; 
+    } else if (Grade > 70) {
+        return 'C';
+    } else if (Grade > 60) {
+        return 'D'; 
+    } else  {
+        return 'F';
+    }
+}
+
+int main()
+{
+    while (ProgramFinished == 'n') {
+        printf("If you are finished type true");
+        char ChIsFinished[256];
+        scanf("%c",&ChIsFinished);
+
+        if (strcmp(ChIsFinished,"true")) {
+            ProgramFinished = 't';
+        } else {
+            printf("Type New Classes Name");
+            char NewClassesName[256];
+            scanf("%c",&NewClassesName);
+
+            int NewClassPeriod;
+            printf("Classs Period?");
+            scanf("%d",&NewClassPeriod);
+
+            int AmnOfAssignments;
+            printf("Amount of Assignments?");
+            scanf("%d",&AmnOfAssignments);
+
+            for (int i = 0;i<AmnOfAssignments;i++) {
+
+            }
+
+        }
+
+    }
+    return 0;
+}
