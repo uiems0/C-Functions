@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+//This is more of an open build that can easily be added on to rather than a finished product
+
 struct NameAndgrade {
     int MaxPoints;
     int EarnedPoints;
@@ -10,9 +12,8 @@ struct NameAndgrade {
 
 char ProgramFinished = 'n';
 
-double CalculateGrade(int G1, int G2) {//Takes in 2 percents
-    double ApproxGrade = (G1+G2)/2;
-    return ApproxGrade;
+double CalculateGrade(double G1, double G2) {//Takes in 2 percents
+    return (G1+G2)/2;
 }
 
 char CalculateLetterGrade(double Grade) {
@@ -32,16 +33,17 @@ char CalculateLetterGrade(double Grade) {
 int main()
 {
     while (ProgramFinished == 'n') {
-        printf("If you are finished type true");
-        char ChIsFinished[256];
-        scanf("%c",&ChIsFinished);
+        printf("If you are finished type true \t");
+        char ChIsFinished[255];
+        scanf("%s",&ChIsFinished);
 
-        if (strcmp(ChIsFinished,"true")) {
+        if (strcmp(ChIsFinished,"true") == 0) {
+            printf("finished, %s", ChIsFinished);
             ProgramFinished = 't';
         } else {
             printf("Type New Classes Name");
-            char NewClassesName[256];
-            scanf("%c",&NewClassesName);
+            char NewClassesName[255];
+            scanf("%s",&NewClassesName);
 
             int NewClassPeriod;
             printf("Classs Period?");
@@ -50,9 +52,21 @@ int main()
             int AmnOfAssignments;
             printf("Amount of Assignments?");
             scanf("%d",&AmnOfAssignments);
-
+            double CurGrade = 0;
+            int IsOnFirst = 0;
             for (int i = 0;i<AmnOfAssignments;i++) {
-
+                double Grade;
+                printf(" Type in grade percentage \t");
+                scanf("%lf",&Grade);
+                if (IsOnFirst == 0) {
+                    printf("Letter Grade =  %c", CalculateLetterGrade(Grade));
+                    CurGrade = Grade;
+                    IsOnFirst = 1;
+                } else {
+                    double NewGrade = CalculateGrade(CurGrade,Grade);
+                    printf("Letter Grade =  %c", CalculateLetterGrade(NewGrade));
+                    CurGrade = NewGrade;
+                }
             }
 
         }
